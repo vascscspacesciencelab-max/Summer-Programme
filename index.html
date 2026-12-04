@@ -55,6 +55,192 @@ h2{font:600 22px Fraunces,Georgia,serif;margin:26px 0 10px;color:var(--main)}
 .warnbox{background:#fdecea;color:#8a1c14;border:1px solid #f4b8b3;border-radius:10px;padding:10px 12px;margin-bottom:12px}.warnbox div{margin-top:6px}
 .okbox{background:#e7f6ec;color:#14532d;border:1px solid #b7e2c4;border-radius:10px;padding:10px 12px;margin-bottom:12px}
 footer{padding:0 20px 40px;color:var(--mute);font-size:14px}
+
+/* Mobile-first refinements for iPhone and Android phones */
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+body {
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+button, a, input, select {
+  touch-action: manipulation;
+}
+button, .btn, nav a, .chip, .stat, .bt {
+  min-height: 44px;
+}
+nav {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+nav div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+nav a { margin-left: 0; padding: 8px 0; }
+.hero { padding: clamp(34px, 8vw, 56px) 16px 40px; }
+.hero .btn { min-width: 150px; }
+.stats { padding-left: 16px; padding-right: 16px; }
+.bar { padding-left: 16px; padding-right: 16px; }
+main { padding-left: 16px; padding-right: 16px; }
+.c {
+  border-width: 3px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.c h3 {
+  font-size: clamp(21px, 6vw, 26px);
+  line-height: 1.2;
+}
+.top { align-items: flex-start; }
+.fee { font-size: 14px; }
+.bt {
+  gap: 12px;
+  align-items: center;
+  min-height: 64px;
+}
+.dq {
+  flex: 0 0 164px;
+  width: 164px;
+  min-height: 48px;
+  border-radius: 8px;
+}
+#selbtn {
+  min-height: 48px;
+  padding: 12px 18px;
+}
+.pn {
+  overscroll-behavior: contain;
+}
+input, select {
+  min-height: 44px;
+  max-width: 100%;
+}
+input[type="search"] { width: 100%; }
+.chip {
+  min-height: 40px;
+  padding: 8px 13px;
+}
+:focus-visible { scroll-margin: 16px; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  nav {
+    padding: 10px 16px;
+    align-items: center;
+  }
+  nav b { font-size: 17px; }
+  nav div { gap: 4px 14px; }
+  nav a { font-size: 14px; }
+  .hero h1 { font-size: clamp(34px, 10vw, 52px); }
+  .hero h2 { margin-bottom: 20px; }
+  .hd { font-size: 21px; }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 16px;
+  }
+  .stat {
+    padding: 10px 8px;
+    border-radius: 12px;
+  }
+  .stat span { font-size: 15px; }
+  .stat small { font-size: 12px; }
+  .row {
+    align-items: stretch;
+    gap: 8px;
+  }
+  .row label {
+    flex: 0 0 100%;
+    min-width: 0;
+  }
+  .chips { width: 100%; }
+  .sgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .sgrid .chip {
+    min-height: 44px;
+    padding: 9px 7px;
+    font-size: 13px;
+    white-space: normal;
+  }
+  #q {
+    flex: 1 1 100%;
+    min-width: 0;
+    width: 100%;
+    font-size: 16px; /* prevents iOS Safari auto-zoom */
+  }
+  main { padding-top: 12px; padding-bottom: 90px; }
+  h2 { font-size: 21px; }
+  .c {
+    padding: 14px 12px 8px;
+    margin-bottom: 13px;
+  }
+  .top {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .c h3 { font-size: 23px; }
+  .fee { white-space: normal; }
+  .meta { font-size: 13px; }
+  .c p { font-size: 14px; }
+  .bt {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    align-items: center;
+  }
+  .dq {
+    flex: 0 0 118px;
+    width: 118px;
+    padding: 7px 4px;
+    gap: 4px;
+    font-size: 15px;
+  }
+  .dq small { font-size: 10px; }
+  .bt > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .bt .bi { font-size: 11px; }
+  #selbtn {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    font-size: 14px;
+    max-width: calc(100vw - 24px);
+  }
+  #sel { justify-content: stretch; }
+  .pn {
+    width: 100%;
+    min-height: 100%;
+    padding: 16px;
+    padding-top: calc(16px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+  .it { align-items: center; }
+  .fcols {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-top: 22px;
+  }
+  footer { padding: 0 16px 32px; }
+}
+@media (max-width: 360px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dq { flex-basis: 104px; width: 104px; font-size: 14px; }
+  .bt { gap: 7px; }
+  .c { padding-left: 10px; padding-right: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 </style></head><body>
 <nav><b>VASCSC</b><div><a href="#finder">Courses</a><a href="#register">Register</a></div></nav>
 <section class="hero"><small>STEM · Learning is fun</small><h1>Summer Programme 2026</h1><p class="hd">21 Apr – 6 Jun 2026</p><h2>VASCSC, Ahmedabad</h2>
