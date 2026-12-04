@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VASCSC Summer Programme 2026 – Find a course</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Nunito+Sans:wght@400;600;700&family=Anton&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f8ff;--card:#fff;--ink:#0b1f3a;--mute:#52647d;--line:#d3e3f7;--main:#3550a8;--acc:#38bdf8;--chip:#e4efff;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a1424;--card:#101e36;--ink:#e8f1ff;--mute:#9db2d1;--line:#1f3558;--main:#5aa2ff;--acc:#38bdf8;--chip:#17294a;--on:#0a1424}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0a1424;--card:#101e36;--ink:#e8f1ff;--mute:#9db2d1;--line:#1f3558;--main:#5aa2ff;--acc:#38bdf8;--chip:#17294a;--on:#0a1424}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif}
+header{background:var(--main);color:#fff;padding:28px 20px 22px}
+.w{max-width:1000px;margin:0 auto}
+h1{font:800 clamp(28px,6vw,44px)/1.1 Fraunces,Georgia,serif;margin:0 0 6px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#2a3f86;color:#fff;border-bottom:1px solid rgba(255,255,255,.25)}nav b{font:800 18px Fraunces,Georgia,serif}nav a{color:#fff;text-decoration:none;font-weight:700;margin-left:18px}
+.hero{background:radial-gradient(circle at 85% 10%,rgba(255,255,255,.22),transparent 40%),linear-gradient(135deg,#2a3f86,#3d5cb8 60%,#6b8fd9);color:#fff;text-align:center;padding:56px 20px 48px}.hero small{font-size:16px;opacity:.85}.hero h1{font-size:clamp(36px,8vw,76px);margin:10px 0 6px}.hd{font:600 clamp(20px,4vw,30px) Fraunces,Georgia,serif;margin:0 0 18px}.hero h2{font:600 clamp(20px,4vw,32px) Fraunces,Georgia,serif;margin:0 0 26px;color:#fff;opacity:.85}
+.btn{display:inline-block;padding:12px 26px;border-radius:99px;font-weight:700;text-decoration:none;margin:4px}.btn.p{background:#fff;color:#2a3f86;box-shadow:0 4px 14px rgba(0,30,90,.3)}.btn.s{border:2px solid #fff;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:22px 20px 8px;max-width:1000px;margin:0 auto}.stat{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);font:inherit;cursor:pointer}.stat span{display:block;font:600 18px Fraunces,Georgia,serif;color:var(--main)}.stat[aria-pressed=true]{background:var(--main);border-color:var(--main)}.stat[aria-pressed=true] span,.stat[aria-pressed=true] small{color:var(--on)}.stat small{color:var(--mute)}@media(max-width:640px){.stats{grid-template-columns:repeat(3,1fr)}.stat span{font-size:15px}}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;border-top:1px solid var(--line);padding:28px 0 20px;margin-top:10px}.fcols h4{margin:0 0 8px;color:var(--ink)}.fcols a{display:block;color:var(--main);text-decoration:none;margin-bottom:4px}
+.bar{background:var(--card);border-bottom:1px solid var(--line);padding:14px 20px}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:10px}
+.row:last-child{margin-bottom:0}
+label{font-weight:700;font-size:14px;color:var(--mute);min-width:64px}
+select,input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input{flex:1;min-width:160px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:99px;padding:5px 12px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--main);color:var(--on);border-color:var(--main)}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1 1 100%}.sgrid .chip{border-radius:10px;text-align:center;padding:9px 6px}@media(max-width:640px){.sgrid .chip{font-size:13px;padding:9px 4px}}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{padding:18px 20px 60px}
+#count{color:var(--mute);margin:0 0 14px;font-weight:600}
+h2{font:600 22px Fraunces,Georgia,serif;margin:26px 0 10px;color:var(--main)}
+.c{background:#3d4fb3;color:#fff;border:5px solid #f8bfd1;border-radius:2px;padding:18px 18px 8px;margin-bottom:16px}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.c h3{margin:0;font:400 26px/1.15 Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#f8bfd1}
+.c.picked{background:#2c3a8c;border-color:#fff}
+.fee{font-weight:800;color:#fff;white-space:nowrap}
+.meta{color:#d9dcff;font-size:14px;margin:4px 0 6px}
+.c p{margin:10px 0 8px;font-size:14px;color:#e6e8ff}.c p::before{content:'';display:block;width:56px;border-top:2px solid #fff;margin-bottom:8px}.c .note{color:#d9dcff;padding-bottom:8px}
+.b{margin:12px 0 0}
+
+.b b{color:var(--main)}
+.note{font-size:13px;color:var(--mute);margin-top:6px}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+.bt{display:flex;gap:48px;align-items:center;width:100%;font-family:inherit;font-size:15px;border:0;border-top:1px solid rgba(255,255,255,.25);background:none;color:#fff;padding:10px 0;text-align:left;cursor:pointer}
+.bt:hover{background:rgba(255,255,255,.08)}.bt b{color:#f8bfd1}.bt .bi{display:block;font-size:12px;color:#d9dcff;margin-bottom:2px}
+.dq{flex:none;width:184px;padding:8px 6px;border:2px solid #f8bfd1;color:#f8bfd1;display:flex;flex-direction:row;gap:7px;white-space:nowrap;align-items:center;justify-content:center;font:400 19px/1.1 Anton,Impact,sans-serif;text-align:center}.dq small{font:700 12px/1.2 'Nunito Sans',sans-serif}@media(max-width:430px){.dq{width:150px;font-size:16px;gap:5px}}
+.bt[aria-pressed=true] .dq{background:#f8bfd1;color:#3d4fb3}.bt[aria-pressed=true]{font-weight:700}
+.bt.x .dq{border-color:#ff8a7a;color:#ff8a7a}.bt[aria-pressed=true].x .dq{background:#ff8a7a;color:#2c3a8c}.bt em{font-style:normal;color:#ffb3a8;font-weight:700;margin-left:8px}
+#selbtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;background:var(--main);color:var(--on);border:0;border-radius:99px;padding:13px 20px;font-weight:700;font-size:15px;font-family:inherit;box-shadow:0 6px 18px rgba(0,30,90,.35);cursor:pointer}#selbtn.warn{background:#d93025;color:#fff}
+#sel{position:fixed;inset:0;z-index:30;background:rgba(5,15,40,.55);display:flex;justify-content:flex-end}#sel[hidden]{display:none}
+.pn{background:var(--bg);width:min(460px,100%);height:100%;overflow:auto;padding:20px;padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.it{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.warnbox{background:#fdecea;color:#8a1c14;border:1px solid #f4b8b3;border-radius:10px;padding:10px 12px;margin-bottom:12px}.warnbox div{margin-top:6px}
+.okbox{background:#e7f6ec;color:#14532d;border:1px solid #b7e2c4;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+footer{padding:0 20px 40px;color:var(--mute);font-size:14px}
+</style></head><body>
+<nav><b>VASCSC</b><div><a href="#finder">Courses</a><a href="#register">Register</a></div></nav>
+<section class="hero"><small>STEM · Learning is fun</small><h1>Summer Programme 2026</h1><p class="hd">21 Apr – 6 Jun 2026</p><h2>VASCSC, Ahmedabad</h2>
+<a class="btn p" href="#finder">Find a course</a></section>
+<div class="w" style="padding:26px 20px 0"><h2 style="margin:0">Choose a standard</h2><p style="margin:2px 0 0;color:var(--mute)">Choose the standard they are in right now. Tap again to clear.</p></div>
+<div class="stats" id="stats"></div>
+<div class="bar" id="finder"><div class="w">
+<div class="row"><input id="std" type="hidden"><input id="mon" type="hidden"><label>Month</label><div class="chips" id="mchips"></div></div>
+<div class="row"><label for="q">Search</label>
+<input id="q" type="search" placeholder="Search a course, e.g. robot, python, slime" aria-label="Search courses"></div>
+<div class="row"><label>Subject</label><div class="chips" id="subj"></div></div>
+</div></div>
+<main><div class="w"><p id="count" aria-live="polite"></p><div id="out"></div></div></main>
+<footer id="register"><div class="w"><div class="fcols"><div><h4>Explore</h4><a href="#finder">Find a course</a><a href="https://www.vascsc.org">vascsc.org</a></div><div><h4>Register</h4>Only at the Centre. Tue–Sat 10–12:30 and 2:30–5, Sun 10–12:30. Closed Mon and public holidays. Bring photo ID and a passport photo.</div><div><h4>Contact</h4>Navrangpura, Ahmedabad 380 009<br>+91-79-26302914, 26302085<br>Helpline 94284 05407</div></div>Fees are in ₹ per batch, GST extra. Admission is first come, first served, only at VASCSC, Navrangpura (Tue–Sat 10–12:30 &amp; 2:30–5, Sun 10–12:30, closed Mon). Helpline 94284 05407. Schedules can change; confirm at the Centre. Level = the standard the child moves to after summer vacation.</div></footer>
+<button id='selbtn' type='button'>My selection (0)</button>
+<div id='sel' hidden role='dialog' aria-modal='true' aria-label='My selection'><div class='pn'><div class='top' style='align-items:center;margin-bottom:12px'><h2 style='margin:0'>My selection</h2><button class='chip' id='pclose' type='button'>Close</button></div><div id='pbody'></div><button class='chip' id='pclear' type='button'>Clear all</button><p class='note'>This is a planning aid, not a booking. Clashes are checked on dates and main session times (Astronights are not counted). Register at VASCSC to confirm seats.</p></div></div>
+<script>
+// Subject|Name|lo-hi|default time|fee|seats|description|batches code=dates[@time]|note
+const D=`Astronomy|Digital Space Pioneers|3-4|0930-1100|1350|15|Solar system sizes and distances through hands-on models|AS-A1=21–25 Apr;AS-A2=28 Apr–2 May;AS-A3=5–9 May;AS-A4=12–16 May;AS-A5=19–23 May;AS-A6=26–30 May|
+Astronomy|Space Explorers|4-5|1130-1300|1500|15|Eclipse boxes, satellite models and constellation charts|AS-B1=21–25 Apr;AS-B2=28 Apr–2 May;AS-B3=12–16 May;AS-B4=26–30 May;AS-B5=2–6 Jun|
+Astronomy|Cosmic Cadets|6-7|1600-1730|1800|18|Moon, Sun, constellations and satellites, with an Astronight|AS-C1=21–25 Apr;AS-C2=12–16 May;AS-C3=19–23 May|Astronight 7:30–9 pm: 25 Apr (C1), 23 May (C2, C3). Weather permitting.
+Astronomy|Telescope Handling and Making|8-9|1400-1530|1800|18|Build a telescope, planisphere and Bortle scale pen stand|AS-D1=26–30 May|Astronight 30 May, 7:30–9 pm. Weather permitting.
+Astronomy|Asteroid Hunters|9-12|1400-1530|1500|18|Analyse real datasets with Astrometrica and join an asteroid search|AS-E1=5–9 May|
+Astronomy|Astropython – Astronomy with Python|9-12|1400-1530|1500|18|Analyse observatory data and plot graphs with Python|AS-F1=19–23 May|
+Biology|Little Biologist|1-3|1130-1300|1350|20|Microscope, seed to plant, tropisms, blood and body organs|BO-A1=21–25 Apr@1400-1530;BO-A2=28 Apr–2 May;BO-A3=5–9 May;BO-A4=12–16 May;BO-A5=19–23 May;BO-A6=26–30 May;BO-A7=2–6 Jun|Brochure lists 2:00 pm for A1 and 11:30 am for A2; times for A3–A7 not shown, so confirm.
+Biology|Biology Exploration|4-6|0930-1100|1350|20|Food content, culinary science, hydroponics, plant-based plastic|BO-B1=28 Apr–2 May;BO-B2=5–9 May;BO-B3=12–16 May;BO-B4=26–30 May;BO-B5=2–6 Jun|
+Biology|Microscopic Exploration|6-8|1600-1730|1350|20|Prepare permanent slides, examine plant, fungi and microbes|BO-C1=21–25 Apr;BO-C2=19–23 May;BO-C3=2–6 Jun|
+Biology|Biology Investigation|7-9|0930-1100|1350|20|Haematology, disinfectants, food preservatives and food energy|BO-D1=19–23 May|
+Chemistry|Chem 4 Kids|3-5|0930-1100|1250|20|Elephant toothpaste, slime, burning ice and more|CH-A1=21–25 Apr;CH-A2=28 Apr–2 May;CH-A3=5–9 May;CH-A4=12–16 May;CH-A5=19–23 May;CH-A6=26–30 May;CH-A7=2–6 Jun|
+Chemistry|Fun with Chemistry|6-8|1130-1300|1250|20|Fireproof cloth, dust explosion, shape memory alloy and more|CH-B1=21–25 Apr;CH-B2=28 Apr–2 May;CH-B3=5–9 May;CH-B4=12–16 May;CH-B5=19–23 May;CH-B6=26–30 May|
+Chemistry|Little Lab Coats|1-2|1000-1230|500|25|One-day lab fun: genie in a bottle, hydrogen rocket, oobleck|CH-C1=3 May;CH-C2=17 May;CH-C3=31 May|
+Chemistry|Chemistry Canvas|6-8|1500-1700|800|20|Epoxy resin art, cyanotype printing, chemical garden|CH-D1=6–7 May;CH-D2=20–21 May|
+Chemistry|Molecule Makers|6-8|1400-1600|800|20|Reaction models, periodic table spelling, nitro magic|CH-E1=3–4 Jun|
+Emerging Tech|Coding for Kids|4-5|0930-1100|1250|20|Scratch animations and games, Turtle Art patterns|ET-A1=21–25 Apr;ET-A2=19–23 May|
+Emerging Tech|TechnoFun|4-5|1130-1300|1800|20|Circuits, RGB piano, 3D hologram, AR and VR|ET-B1=21–25 Apr@1400-1530;ET-B2=5–9 May;ET-B3=12–16 May|Brochure lists 2:00 pm for B1 and 11:30 am for B2; B3 time not shown, so confirm.
+Emerging Tech|Little Learners: AI & Machine Learning|4-5|0930-1100|1500|20|AI basics and your own Python model|ET-C1=28 Apr–2 May;ET-C2=26–30 May|
+Emerging Tech|Build a Bot – Juniors|6-8|1130-1300|3000|18|Design, build and program your own robot|ET-D1=21–25 Apr@1400-1530;ET-D2=28 Apr–2 May;ET-D3=26–30 May|Brochure lists 2:00 pm for D1 and 11:30 am for D2; D3 time not shown, so confirm.
+Emerging Tech|Digital Fabrication|6-7|1600-1730|2000|20|Laser cutter, 3D printer and a FabLab visit|ET-E1=21–25 Apr;ET-E2=19–23 May@1130-1300|
+Emerging Tech|Robotics Juniors|7-8|1000-1300|5700|20|Build a Micro:bit robotic car|ET-F1=5–9 May;ET-F2=2–6 Jun|
+Emerging Tech|Android App Development for Beginners|8-9|1600-1730|1250|20|Make your own Android app, no coding experience needed|ET-G1=5–9 May|
+Emerging Tech|Gesture Tech: AI & ML with Python|8-9|0930-1100|2500|20|AI and machine learning with Python|ET-H1=5–9 May;ET-H2=19–23 May|Bring your own laptop.
+Emerging Tech|Robotics Seniors|9-11|1530-1730|4800|20|Build a sensor car controlled by your own phone app|ET-I1=28 Apr–2 May;ET-I2=26–30 May|
+Emerging Tech|Build a Bot – Seniors|9-11|1530-1730|5500|15|Sensors, motors and microcontrollers|ET-J1=2–6 Jun|
+Emerging Tech|STEM Studio 3.0|9-12|1000-1700|6750|25|Bootcamp with CEPT's Think Kosh: 3D printing, Arduino, AI, design thinking|ET-K1=11–15 May|Mon–Fri, with a field visit.
+Emerging Tech|Solar Innovators|9-11|1000-1300|1100|20|Build solar prototypes|ET-L1=17 May|
+Mathematics|Maths Hands-on Junior|3-4|1130-1300|1350|20|Game models, optical illusions, symmetry pop-up cards|MA-A1=5–9 May;MA-A2=12–16 May;MA-A3=19–23 May;MA-A4=26–30 May;MA-A5=2–6 Jun|
+Mathematics|Maths Hands-on Senior|5-6|1600-1730|1350|20|Symmetry patterns, labyrinth game, flexible solids|MA-B1=5–9 May;MA-B2=12–16 May;MA-B3=19–23 May;MA-B4=26–30 May|
+Mathematics|Maths is Fun|7-8|0930-1100|1350|20|Topology puzzles, tumbling blocks, Lissajous curves|MA-C1=28 Apr–2 May;MA-C2=5–9 May;MA-C3=12–16 May|
+Mathematics|Vedic Maths – Junior|6-8|0930-1100|1250|20|Faster, more accurate mental calculation|MA-D1=26–30 May;MA-D2=2–6 Jun|
+Mathematics|Vedic Maths – Senior|9-12|1600-1730|2200|20|Multiplication, roots, quadratic and cubic equations|MA-E1=21 Apr–2 May|No session on Sundays and Mondays.
+Model Rocketry|Aeromodelling & Rocketry – Junior|3-5|0930-1100|1350|20|Water rocket, paper and plastic gliders|MR-A1=21–25 Apr@1400-1530;MR-A2=26–30 May|
+Model Rocketry|Aeromodelling Senior|6-8|1600-1730|1800|20|Gliders in paper, corrugated sheet and balsa; wind tunnel tests|MR-B1=21–25 Apr;MR-B2=28 Apr–2 May|
+Model Rocketry|Solid Propellant Rockets|6-8|0930-1100|1400|20|Make solid rocket fuel and launch model motors|MR-C1=28 Apr–2 May;MR-C2=5–9 May|
+Model Rocketry|Water Booster Rockets|6-8|1600-1730|1800|20|Design water rockets with parachutes and drag fins|MR-D1=5–9 May;MR-D2=12–16 May|
+Model Rocketry|Sound & Music|6-8|0930-1100|1800|20|Sound waves, working instruments, music with coding|MR-E1=12–16 May;MR-E2=19–23 May|Bring your own laptop and headphones.
+Model Rocketry|Kinetic Sculptures|5-7|1600-1730|2100|20|Design and build moving sculptures|MR-F1=26–30 May|
+Physics|Physics Ninjas|3-4|1600-1730|1350|20|Light, colour, static electricity, simple circuits|PH-A1=21–25 Apr;PH-A2=28 Apr–2 May;PH-A3=12–16 May;PH-A4=26–30 May|
+Physics|Young Physicists|5-6|1130-1300|1500|20|Magnets, scribbling robot, cube kaleidoscope|PH-B1=21–25 Apr@1400-1530;PH-B2=5–9 May;PH-B3=19–23 May;PH-B4=2–6 Jun|Brochure lists 2:00 pm for B1 and 11:30 am for B2; B3 and B4 times not shown, so confirm.
+Physics|Physics Explorers|7-8|1600-1730|1800|20|Tesla coil, magnetic levitation, tensegrity|PH-C1=5–9 May;PH-C2=19–23 May;PH-C3=2–6 Jun|
+Physics|Earth Physics Exploration|5-6|0930-1100|700|20|Northern lights, tornado, earthquakes, climate change models|PH-D1=9–10 May|
+Physics|Electronics for You|5-6|1130-1300|1600|15|Build gadgets and learn soldering|EL-A1=28 Apr–2 May;EL-A2=12–16 May;EL-A3=26–30 May|
+Fun with Science|Book Buddies – Junior|3-4|1130-1300|1250|20|Library, puppets, short film, book review|BB-B1=26–30 May|
+Fun with Science|Book Buddies – Senior|5-6|1130-1300|1250|20|Write and make a picture book, visit a printing press|BB-A1=19–23 May|
+Fun with Science|Little STEM Little German|5-6|0930-1100|1000|15|STEM activities while learning basic German|LS-A1=2–5 Jun|
+Fun with Science|Curious Minds|1-2|1130-1300|1350|20|DIY jumping frog, pulleys, friction, shadows|CM-A1=28 Apr–2 May;CM-A2=5–9 May|
+Fun with Science|Forensic Files|5-6|1600-1730|1350|20|Fingerprinting, DNA profiling, spatter analysis|FF-A1=28 Apr–2 May;FF-A2=5–9 May|
+Fun with Science|Science Kids Zone|1-2|1030-1300|2400|25|Do-it-yourself activities on food, sound, magnets, light, puzzles|SK-A1=21–25 Apr@1430-1700;SK-A2=28 Apr–2 May;SK-A3=5–9 May;SK-A4=12–16 May;SK-A5=19–23 May;SK-A6=26–30 May;SK-A7=2–6 Jun|Brochure lists 2:30 pm for A1 and 10:30 am for A2; A3–A7 times not shown, so confirm.
+Fun with Science|STEAM Creators|3-4|0930-1100|1800|18|Oshibana art, candle making, puppetry mechanics, felt crafts|SC-A1=12–16 May|
+Fun with Science|The STEM Sketchbook|4-5|0930-1100|1200|20|Turn a sketchbook into a science lab|SS-A1=5–8 May|
+Fun with Science|AniMata Builder|5-6|0930-1100|1500|15|Build moving toys and automata|BA-A1=19–22 May|
+Fun with Science|NOT Drones: Build. Code. Fly|9-12|0930-1100|6000|20|Assemble, calibrate and fly a drone; drone race|ND-A1=12–16 May;ND-A2=12–16 May@1130-1300|
+Off campus (VIKSAT)|STEM Summer School|3-4|1000-1330|2800|30|Water cycle, visible sound, slime, crystals, science show|VK-A1=12–16 May|Held at VIKSAT, NFD Circle, Bodakdev. Wear shoes and cap; bring water and lunch. No vehicles inside campus.
+Off campus (VIKSAT)|STEM Summer Camp|5-6|1000-1700|4200|30|DNA lab, Rube Goldberg machines, tensegrity, nature trail|VK-B1=20–23 May|Held at VIKSAT, NFD Circle, Bodakdev. Wear shoes and cap; bring water and lunch. No vehicles inside campus.`;
+const M=D.split("\n").map(l=>{const f=l.split("|");const [lo,hi]=f[2].split("-").map(Number);
+return{s:f[0],n:f[1],lo,hi,t:f[3],fee:+f[4],seats:f[5],d:f[6],note:f[8]||"",b:f[7].split(";").map(x=>{const [c,r]=x.split("=");const [dt,tm]=r.split("@");return{c,dt,t:tm||f[3]}})}});
+const $=id=>document.getElementById(id);
+const mins=h=>+h.slice(0,2)*60+ +h.slice(2);
+const MI={Apr:4,May:5,Jun:6};
+function rng(dt){const p=s=>{const t=s.trim().split(' ');return[parseInt(t[0]),t[1]]};const x=dt.split('–');let [d1,m1]=p(x[0]);if(!x[1])return[MI[m1]*100+d1,MI[m1]*100+d1];const [d2,m2]=p(x[1]);m1=m1||m2;return[MI[m1]*100+d1,MI[m2]*100+d2]}
+const B={};M.forEach(m=>m.b.forEach(b=>{b.m=m;b.r=rng(b.dt);const t=b.t.split('-');b.tm=[mins(t[0]),mins(t[1])];B[b.c]=b}));
+const sel=new Set();try{JSON.parse(localStorage.getItem('vsel')||'[]').forEach(c=>{if(B[c])sel.add(c)})}catch(e){}
+const save=()=>{try{localStorage.setItem('vsel',JSON.stringify([...sel]))}catch(e){}};
+const clash=(a,b)=>a.c!==b.c&&a.r[0]<=b.r[1]&&b.r[0]<=a.r[1]&&a.tm[0]<b.tm[1]&&b.tm[0]<a.tm[1];
+const MN=['','','','','Apr','May','Jun'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const wd=b=>(b.r[0]===b.r[1]?'':'Starts ')+WD[new Date(2026,Math.floor(b.r[0]/100)-1,b.r[0]%100).getDay()];
+const dd=r=>(r%100)+' '+MN[Math.floor(r/100)];
+const dq=b=>`<span class='dq'><span>${dd(b.r[0])}</span>${b.r[0]===b.r[1]?'':`<small>to</small><span>${dd(b.r[1])}</span>`}</span>`;
+function btn(b){const on=sel.has(b.c),cl=[...sel].some(c=>clash(b,B[c]));return `<button type='button' class='bt${cl?' x':''}' data-c='${b.c}' aria-pressed='${on}'>${dq(b)}<span><b>${b.c}</b><em>${cl?'⚠ Clash':''}</em><span class='bi'>${wd(b)} · ${time(b.t)}</span></span></button>`}
+function upd(){const l=[...sel].map(c=>B[c]),cs=[];for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++)if(clash(l[i],l[j]))cs.push([l[i],l[j]]);
+const bt=$('selbtn');bt.textContent='My selection ('+l.length+')'+(cs.length?' ⚠ '+cs.length+(cs.length>1?' clashes':' clash'):'');bt.className=cs.length?'warn':'';
+let h='';if(!l.length)h="<p class='empty'>Nothing selected yet. Tap a batch on any course to add it.</p>";else{
+h+=cs.length?"<div class='warnbox'><b>Time clash</b>"+cs.map(([a,b])=>`<div>${a.m.n} (${a.c}) and ${b.m.n} (${b.c}) overlap: ${a.dt}, ${time(a.t)} and ${b.dt}, ${time(b.t)}.</div>`).join('')+'</div>':"<div class='okbox'>No clashes between your selected batches.</div>";
+h+=l.map(b=>`<div class='it'><div><b>${b.m.n}</b><br><small>${b.c} · ${b.dt} · ${time(b.t)}<br>₹${b.m.fee.toLocaleString('en-IN')} + GST</small></div><button class='chip' type='button' data-r='${b.c}'>Remove</button></div>`).join('');
+h+=`<p><b>Total: ₹${l.reduce((a,b)=>a+b.m.fee,0).toLocaleString('en-IN')} + GST</b></p>`}
+$('pbody').innerHTML=h;$('pclear').hidden=!l.length}
+const subjects=[...new Set(M.map(m=>m.s))];
+const tods=[["Morning","before 12"],["Afternoon","12 – 4 pm"],["Evening","4 pm onwards"]];
+const st={s:new Set(),t:new Set()};
+$('mchips').className='sgrid mgrid';
+[['Apr','April'],['May','May'],['Jun','June']].forEach(([m,t])=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=t;b.dataset.m=m;b.onclick=()=>{$('mon').value=$('mon').value===m?'':m;render()};$('mchips').append(b)});
+function fmt(h){const a=+h.slice(0,2),m=h.slice(2);return((a+11)%12+1)+":"+m+(a<12?" am":" pm")}
+function time(t){const [a,b]=t.split("-");return fmt(a)+" – "+fmt(b)}
+function part(t){const h=+t.slice(0,2);return h<12?"Morning":h<16?"Afternoon":"Evening"}
+function chips(el,list,set,label){list.forEach(x=>{const v=Array.isArray(x)?x[0]:x;const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=Array.isArray(x)?x[0]+" ("+x[1]+")":x;b.setAttribute("aria-pressed","false");b.onclick=()=>{set.has(v)?set.delete(v):set.add(v);b.setAttribute("aria-pressed",set.has(v));render()};el.append(b)})}
+$('subj').classList.add('sgrid');
+subjects.forEach(s=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=s;b.dataset.s=s;b.onclick=()=>{st.s.has(s)?st.s.delete(s):st.s.add(s);render()};$('subj').append(b)});
+["std","mon","q"].forEach(i=>$(i).addEventListener("input",render));
+function render(){
+const sd=+$("std").value,mo=$("mon").value,q=$("q").value.trim().toLowerCase();
+[...$("stats").children].forEach((c,i)=>c.setAttribute("aria-pressed",String(sd===i+1)));
+[...$('subj').children].forEach(c=>c.setAttribute('aria-pressed',String(st.s.has(c.dataset.s))));
+[...$('mchips').children].forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.m===mo)));
+let html="",total=0,mods=0,cur="";
+M.forEach(m=>{
+if(sd&&(sd<m.lo||sd>m.hi))return;
+if(st.s.size&&!st.s.has(m.s))return;
+if(q&&!(m.n+" "+m.d+" "+m.s).toLowerCase().includes(q))return;
+const bs=m.b.filter(b=>(!mo||b.dt.includes(mo))&&(!st.t.size||st.t.has(part(b.t))));
+if(!bs.length)return;
+if(m.s!==cur){cur=m.s;html+="<h2>"+m.s+"</h2>"}
+mods++;total+=bs.length;
+html+=`<article class="c${bs.some(b=>sel.has(b.c))?' picked':''}"><div class="top"><h3>${m.n}</h3><span class="fee">₹${m.fee.toLocaleString("en-IN")} + GST</span></div>
+<div class="meta">Std. ${m.lo===m.hi?m.lo:m.lo+"–"+m.hi} · ${m.seats} seats per batch</div><p>${m.d}</p>
+<div class="b">${bs.map(btn).join("")}</div>${m.note?`<div class="note">${m.note}</div>`:""}</article>`});
+$("out").innerHTML=html||'<div class="empty">No batches match. Try a different month, time of day or standard.</div>';
+$("count").textContent=mods?mods+" courses, "+total+" batches · tap a batch to select it":""}
+const sb=$("stats");for(let i=1;i<=12;i++){const n=M.filter(m=>i>=m.lo&&i<=m.hi).length,b=document.createElement("button");b.className="stat";b.setAttribute("aria-pressed","false");b.innerHTML=`<span>Standard ${i}</span><small>${n} courses</small>`;b.onclick=()=>{$("std").value=$("std").value==i?"":i;render();if($("std").value)$("finder").scrollIntoView({behavior:"smooth"})};sb.append(b)}
+$('out').onclick=e=>{const t=e.target.closest('.bt');if(!t)return;const c=t.dataset.c;sel.has(c)?sel.delete(c):sel.add(c);save();render();upd();const n=document.querySelector(`[data-c='${c}']`);if(n)n.focus()};
+$('selbtn').onclick=()=>{$('sel').hidden=false;$('pclose').focus()};
+$('sel').onclick=e=>{const t=e.target,r=t.dataset.r;if(t.id==='sel'||t.id==='pclose')$('sel').hidden=true;if(r){sel.delete(r);save();render();upd()}if(t.id==='pclear'){sel.clear();save();render();upd()}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sel').hidden=true});
+upd();render();
+</script></body></html>
