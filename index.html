@@ -45,7 +45,7 @@ h2{font:600 22px Fraunces,Georgia,serif;margin:26px 0 10px;color:var(--main)}
 .empty{padding:30px;text-align:center;color:var(--mute)}
 .bt{display:flex;gap:48px;align-items:center;width:100%;font-family:inherit;font-size:15px;border:0;border-top:1px solid rgba(255,255,255,.25);background:none;color:#fff;padding:10px 0;text-align:left;cursor:pointer}
 .bt:hover{background:rgba(255,255,255,.08)}.bt b{color:#f8bfd1}.bt .bi{display:block;font-size:12px;color:#d9dcff;margin-bottom:2px}
-.dq{flex:none;width:184px;padding:8px 6px;border:2px solid #f8bfd1;color:#f8bfd1;display:flex;flex-direction:row;gap:7px;white-space:nowrap;align-items:center;justify-content:center;font:400 19px/1.1 Anton,Impact,sans-serif;text-align:center}.dq small{font:700 12px/1.2 'Nunito Sans',sans-serif}@media(max-width:430px){.dq{width:150px;font-size:16px;gap:5px}}
+.dq{flex:none;width:184px;padding:8px 6px;border:2px solid #f8bfd1;color:#f8bfd1;display:flex;flex-direction:row;gap:7px;white-space:nowrap;align-items:center;justify-content:center;font:400 19px/1.1 Anton,Impact,sans-serif;text-align:center}.dq small{font:700 12px/1.2 'Nunito Sans',sans-serif}.tm{white-space:nowrap}@media(max-width:480px){.bt{gap:14px}.dq{width:clamp(112px,36vw,132px);font-size:clamp(12px,4vw,15px);gap:4px;padding:8px 4px}.dq small{font-size:11px}.bt .bi{font-size:11.5px}.dot{display:none}.tm{display:block}}
 .bt[aria-pressed=true] .dq{background:#f8bfd1;color:#3d4fb3}.bt[aria-pressed=true]{font-weight:700}
 .bt.x .dq{border-color:#ff8a7a;color:#ff8a7a}.bt[aria-pressed=true].x .dq{background:#ff8a7a;color:#2c3a8c}.bt em{font-style:normal;color:#ffb3a8;font-weight:700;margin-left:8px}
 #selbtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;background:var(--main);color:var(--on);border:0;border-radius:99px;padding:13px 20px;font-weight:700;font-size:15px;font-family:inherit;box-shadow:0 6px 18px rgba(0,30,90,.35);cursor:pointer}#selbtn.warn{background:#d93025;color:#fff}
@@ -198,7 +198,7 @@ const MN=['','','','','Apr','May','Jun'],WD=['Sun','Mon','Tue','Wed','Thu','Fri'
 const wd=b=>(b.r[0]===b.r[1]?'':'Starts ')+WD[new Date(2026,Math.floor(b.r[0]/100)-1,b.r[0]%100).getDay()];
 const dd=r=>(r%100)+' '+MN[Math.floor(r/100)];
 const dq=b=>`<span class='dq'><span>${dd(b.r[0])}</span>${b.r[0]===b.r[1]?'':`<small>to</small><span>${dd(b.r[1])}</span>`}</span>`;
-function btn(b){const on=sel.has(b.c),cl=[...sel].some(c=>clash(b,B[c]));return `<button type='button' class='bt${cl?' x':''}' data-c='${b.c}' aria-pressed='${on}'>${dq(b)}<span><b>${b.c}</b><em>${cl?'⚠ Clash':''}</em><span class='bi'>${wd(b)} · ${time(b.t)}</span></span></button>`}
+function btn(b){const on=sel.has(b.c),cl=[...sel].some(c=>clash(b,B[c]));return `<button type='button' class='bt${cl?' x':''}' data-c='${b.c}' aria-pressed='${on}'>${dq(b)}<span><b>${b.c}</b><em>${cl?'⚠ Clash':''}</em><span class='bi'>${wd(b)}<span class='dot'> · </span><span class='tm'>${time(b.t)}</span></span></span></button>`}
 function upd(){const l=[...sel].map(c=>B[c]),cs=[];for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++)if(clash(l[i],l[j]))cs.push([l[i],l[j]]);
 const bt=$('selbtn');bt.textContent='My selection ('+l.length+')'+(cs.length?' ⚠ '+cs.length+(cs.length>1?' clashes':' clash'):'');bt.className=cs.length?'warn':'';
 let h='';if(!l.length)h="<p class='empty'>Nothing selected yet. Tap a batch on any course to add it.</p>";else{
