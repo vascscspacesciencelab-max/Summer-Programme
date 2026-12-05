@@ -16,7 +16,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:14px 2
 .hero{background:radial-gradient(circle at 85% 10%,rgba(255,255,255,.22),transparent 40%),linear-gradient(135deg,#2a3f86,#3d5cb8 60%,#6b8fd9);color:#fff;text-align:center;padding:56px 20px 48px}.hero small{font-size:16px;opacity:.85}.hero h1{font-size:clamp(36px,8vw,76px);margin:10px 0 6px}.hd{font:600 clamp(20px,4vw,30px) Fraunces,Georgia,serif;margin:0 0 18px}.hero h2{font:600 clamp(20px,4vw,32px) Fraunces,Georgia,serif;margin:0 0 26px;color:#fff;opacity:.85}
 .btn{display:inline-block;padding:12px 26px;border-radius:99px;font-weight:700;text-decoration:none;margin:4px}.btn.p{background:#fff;color:#2a3f86;box-shadow:0 4px 14px rgba(0,30,90,.3)}.btn.s{border:2px solid #fff;color:#fff}
 .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:22px 20px 8px;max-width:1000px;margin:0 auto}.stat{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);font:inherit;cursor:pointer}.stat span{display:block;font:600 18px Fraunces,Georgia,serif;color:var(--main)}.stat[aria-pressed=true]{background:var(--main);border-color:var(--main)}.stat[aria-pressed=true] span,.stat[aria-pressed=true] small{color:var(--on)}.stat small{color:var(--mute)}@media(max-width:640px){.stats{grid-template-columns:repeat(3,1fr)}.stat span{font-size:15px}}
-.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;border-top:1px solid var(--line);padding:28px 0 20px;margin-top:10px}.fcols h4{margin:0 0 8px;color:var(--ink)}.fcols a{display:block;color:var(--main);text-decoration:none;margin-bottom:4px}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;border-top:1px solid var(--line);padding:28px 0 20px;margin-top:10px}.fcols h4{margin:0 0 8px;color:var(--ink)}.fcols a{display:block;color:var(--main);text-decoration:none;margin-bottom:4px}.info{margin:0 0 14px}.info summary{cursor:pointer;font-weight:700;color:var(--main)}.info ol{padding-left:20px;margin:8px 0}
 .bar{background:var(--card);border-bottom:1px solid var(--line);padding:14px 20px}
 .row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:10px}
 .row:last-child{margin-bottom:0}
@@ -55,192 +55,6 @@ h2{font:600 22px Fraunces,Georgia,serif;margin:26px 0 10px;color:var(--main)}
 .warnbox{background:#fdecea;color:#8a1c14;border:1px solid #f4b8b3;border-radius:10px;padding:10px 12px;margin-bottom:12px}.warnbox div{margin-top:6px}
 .okbox{background:#e7f6ec;color:#14532d;border:1px solid #b7e2c4;border-radius:10px;padding:10px 12px;margin-bottom:12px}
 footer{padding:0 20px 40px;color:var(--mute);font-size:14px}
-
-/* Mobile-first refinements for iPhone and Android phones */
-html {
-  -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
-}
-body {
-  overflow-x: hidden;
-  -webkit-tap-highlight-color: transparent;
-}
-button, a, input, select {
-  touch-action: manipulation;
-}
-button, .btn, nav a, .chip, .stat, .bt {
-  min-height: 44px;
-}
-nav {
-  gap: 12px;
-  flex-wrap: wrap;
-}
-nav div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-}
-nav a { margin-left: 0; padding: 8px 0; }
-.hero { padding: clamp(34px, 8vw, 56px) 16px 40px; }
-.hero .btn { min-width: 150px; }
-.stats { padding-left: 16px; padding-right: 16px; }
-.bar { padding-left: 16px; padding-right: 16px; }
-main { padding-left: 16px; padding-right: 16px; }
-.c {
-  border-width: 3px;
-  border-radius: 12px;
-  overflow-wrap: anywhere;
-}
-.c h3 {
-  font-size: clamp(21px, 6vw, 26px);
-  line-height: 1.2;
-}
-.top { align-items: flex-start; }
-.fee { font-size: 14px; }
-.bt {
-  gap: 12px;
-  align-items: center;
-  min-height: 64px;
-}
-.dq {
-  flex: 0 0 164px;
-  width: 164px;
-  min-height: 48px;
-  border-radius: 8px;
-}
-#selbtn {
-  min-height: 48px;
-  padding: 12px 18px;
-}
-.pn {
-  overscroll-behavior: contain;
-}
-input, select {
-  min-height: 44px;
-  max-width: 100%;
-}
-input[type="search"] { width: 100%; }
-.chip {
-  min-height: 40px;
-  padding: 8px 13px;
-}
-:focus-visible { scroll-margin: 16px; }
-
-@media (max-width: 600px) {
-  body { font-size: 16px; }
-  nav {
-    padding: 10px 16px;
-    align-items: center;
-  }
-  nav b { font-size: 17px; }
-  nav div { gap: 4px 14px; }
-  nav a { font-size: 14px; }
-  .hero h1 { font-size: clamp(34px, 10vw, 52px); }
-  .hero h2 { margin-bottom: 20px; }
-  .hd { font-size: 21px; }
-  .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    padding-top: 16px;
-  }
-  .stat {
-    padding: 10px 8px;
-    border-radius: 12px;
-  }
-  .stat span { font-size: 15px; }
-  .stat small { font-size: 12px; }
-  .row {
-    align-items: stretch;
-    gap: 8px;
-  }
-  .row label {
-    flex: 0 0 100%;
-    min-width: 0;
-  }
-  .chips { width: 100%; }
-  .sgrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .sgrid .chip {
-    min-height: 44px;
-    padding: 9px 7px;
-    font-size: 13px;
-    white-space: normal;
-  }
-  #q {
-    flex: 1 1 100%;
-    min-width: 0;
-    width: 100%;
-    font-size: 16px; /* prevents iOS Safari auto-zoom */
-  }
-  main { padding-top: 12px; padding-bottom: 90px; }
-  h2 { font-size: 21px; }
-  .c {
-    padding: 14px 12px 8px;
-    margin-bottom: 13px;
-  }
-  .top {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-  .c h3 { font-size: 23px; }
-  .fee { white-space: normal; }
-  .meta { font-size: 13px; }
-  .c p { font-size: 14px; }
-  .bt {
-    display: flex;
-    gap: 10px;
-    padding: 10px 0;
-    align-items: center;
-  }
-  .dq {
-    flex: 0 0 118px;
-    width: 118px;
-    padding: 7px 4px;
-    gap: 4px;
-    font-size: 15px;
-  }
-  .dq small { font-size: 10px; }
-  .bt > span:last-child { min-width: 0; overflow-wrap: anywhere; }
-  .bt .bi { font-size: 11px; }
-  #selbtn {
-    right: 12px;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    font-size: 14px;
-    max-width: calc(100vw - 24px);
-  }
-  #sel { justify-content: stretch; }
-  .pn {
-    width: 100%;
-    min-height: 100%;
-    padding: 16px;
-    padding-top: calc(16px + env(safe-area-inset-top, 0px));
-    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-  }
-  .it { align-items: center; }
-  .fcols {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    padding-top: 22px;
-  }
-  footer { padding: 0 16px 32px; }
-}
-@media (max-width: 360px) {
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dq { flex-basis: 104px; width: 104px; font-size: 14px; }
-  .bt { gap: 7px; }
-  .c { padding-left: 10px; padding-right: 10px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
 </style></head><body>
 <nav><b>VASCSC</b><div><a href="#finder">Courses</a><a href="#register">Register</a></div></nav>
 <section class="hero"><small>STEM · Learning is fun</small><h1>Summer Programme 2026</h1><p class="hd">21 Apr – 6 Jun 2026</p><h2>VASCSC, Ahmedabad</h2>
@@ -254,7 +68,7 @@ input[type="search"] { width: 100%; }
 <div class="row"><label>Subject</label><div class="chips" id="subj"></div></div>
 </div></div>
 <main><div class="w"><p id="count" aria-live="polite"></p><div id="out"></div></div></main>
-<footer id="register"><div class="w"><div class="fcols"><div><h4>Explore</h4><a href="#finder">Find a course</a><a href="https://www.vascsc.org">vascsc.org</a></div><div><h4>Register</h4>Only at the Centre. Tue–Sat 10–12:30 and 2:30–5, Sun 10–12:30. Closed Mon and public holidays. Bring photo ID and a passport photo.</div><div><h4>Contact</h4>Navrangpura, Ahmedabad 380 009<br>+91-79-26302914, 26302085<br>Helpline 94284 05407</div></div>Fees are in ₹ per batch, GST extra. Admission is first come, first served, only at VASCSC, Navrangpura (Tue–Sat 10–12:30 &amp; 2:30–5, Sun 10–12:30, closed Mon). Helpline 94284 05407. Schedules can change; confirm at the Centre. Level = the standard the child moves to after summer vacation.</div></footer>
+<footer id="register"><div class="w"><div class="fcols"><div><h4>Explore</h4><a href="#finder">Find a course</a><a href="https://www.vascsc.org">vascsc.org</a></div><div><h4>Register</h4>Only at the Centre. Tue–Sat 10–12:30 and 2:30–5, Sun 10–12:30. Closed Mon and public holidays. Bring photo ID and a passport photo.</div><div><h4>Contact</h4>Navrangpura, Ahmedabad 380 009<br>+91-79-26302914, 26302085<br>Helpline 94284 05407</div></div><details class='info'><summary>About VASCSC and important information</summary><p>Vikram A Sarabhai Community Science Centre (VASCSC) is a pioneering institution in science education, founded by Dr. Vikram Sarabhai in 1966. It has well-equipped laboratories in Biology, Chemistry, Physics, Mathematics, Electronics, Computers, Astronomy, Model Rocketry and Emerging Technologies, as well as a Workshop, Library and Science Playground, and is open to everyone interested in exploring STEM.</p><ol><li>Admission is on a first come, first served basis.</li><li>Level is the standard the student will go to after the school summer vacation. Apply as per the level of each module.</li><li>Participant's photo ID and a passport-size photograph are required at admission.</li><li>Programme activities and schedule may change without prior notice.</li><li>Pay by cash, card, UPI or cheque in favour of 'Vikram A Sarabhai Community Science Centre'. Admission is confirmed after the cheque clears.</li><li>Fees once paid are non-transferable and non-refundable.</li><li>Refund policy: in exceptional cases of cancellation, 10% of the fee (minimum ₹100) is deducted. No refund for cancellations within 5 days before the batch start date.</li><li>GST is extra, as applicable.</li><li>A batch cannot be changed after admission. Check the receipt at admission.</li><li>Carry your receipt to the programme.</li><li>Certificates are awarded for regular attendance.</li><li>Limited partial scholarships are available for those who cannot afford the fee.</li><li>Sessions are activity and lecture-demonstration based.</li><li>For any immediate concern, contact the Administration department.</li><li>Off-campus programmes (VIKSAT, NFD Circle, Bodakdev): wear shoes and a cap, bring your own water and lunch. Vehicles are not allowed inside the campus; parents drop children at the main gate.</li></ol></details>Fees are in ₹ per batch, GST extra. Admission is first come, first served, only at VASCSC, Navrangpura (Tue–Sat 10–12:30 &amp; 2:30–5, Sun 10–12:30, closed Mon). Helpline 94284 05407. Schedules can change; confirm at the Centre. Level = the standard the child moves to after summer vacation.</div></footer>
 <button id='selbtn' type='button'>My selection (0)</button>
 <div id='sel' hidden role='dialog' aria-modal='true' aria-label='My selection'><div class='pn'><div class='top' style='align-items:center;margin-bottom:12px'><h2 style='margin:0'>My selection</h2><button class='chip' id='pclose' type='button'>Close</button></div><div id='pbody'></div><button class='chip' id='pclear' type='button'>Clear all</button><p class='note'>This is a planning aid, not a booking. Clashes are checked on dates and main session times (Astronights are not counted). Register at VASCSC to confirm seats.</p></div></div>
 <script>
@@ -324,6 +138,62 @@ const B={};M.forEach(m=>m.b.forEach(b=>{b.m=m;b.r=rng(b.dt);const t=b.t.split('-
 const sel=new Set();try{JSON.parse(localStorage.getItem('vsel')||'[]').forEach(c=>{if(B[c])sel.add(c)})}catch(e){}
 const save=()=>{try{localStorage.setItem('vsel',JSON.stringify([...sel]))}catch(e){}};
 const clash=(a,b)=>a.c!==b.c&&a.r[0]<=b.r[1]&&b.r[0]<=a.r[1]&&a.tm[0]<b.tm[1]&&b.tm[0]<a.tm[1];
+const X={};`Digital Space Pioneers|Explore the solar system through fun, hands-on activities. Learn the sizes of planets and the distances between them, build and visualise space concepts, and find out how scientists measure vast distances in space.
+Space Explorers|Explore eclipses, satellites, the solar system and constellations. Create eclipse boxes, satellite models and constellation charts to build curiosity, scientific thinking and a love for astronomy.
+Cosmic Cadets|Explore the Moon, Sun, constellations and satellites through fun projects, plus an Astronight of sky observation.
+Telescope Handling and Making|Learn telescope basics by building your own telescope, planisphere and Bortle scale pen stand. Includes a dedicated Astronight for hands-on sky observation and practical astronomy skills.
+Asteroid Hunters|Learn about different types of asteroids by analysing real datasets and using Astrometrica. Join an asteroid search campaign and build research skills and hands-on experience in astronomy.
+Astropython – Astronomy with Python|Analyse real astronomical data from space observatories using Python. Create graphs to visualise the data and gain computational skills and insight into the universe.
+Little Biologist|Looking through a microscope; food from nature to nutrition; journey from seed to plant; needs of seeds; phototropism; geotropism; finding the age of a tree; human body: what is inside your blood; understanding different body organs.
+Biology Exploration|Saprophytes around us; decoding the content of packaged food; the science behind everyday culinary techniques; investigating hidden food storage in plants; making plant-based plastic; biological indicators; understanding hydroponics; ocean acidification and more.
+Microscopic Exploration|Explore the microscopic world: building blocks of life, reproductive structures of plants and fungi, carbohydrate storage structures. Understand the parts of a light microscope, prepare permanent slides for long-term preservation, and examine the microbes in curd and everyday objects.
+Biology Investigation|Instruments and techniques used in biology; haematology and metabolism; the effect of different disinfectants on microorganisms; the effect of a preservative on the shelf life of food; estimating the energy content of the food you eat.
+Chem 4 Kids|Introduction to the lab and lab equipment; genie in a bottle; burning a note; starting fire without fire; battlefield; elephant toothpaste; burning ice; oil painting; slime; styrofoam glue; chemical filtration and more.
+Fun with Chemistry|Introduction to the lab and lab equipment; make your own fireproof cloth; burning bubbles; catalyst at work; dust explosion; shape memory alloy; painless cut; magic bottle; turning water into liquid gold; magic filtration; coloured flask and more.
+Little Lab Coats|Introduction to the lab and lab equipment; genie in a bottle; eruption of wonders; hydrogen rocket; giant bubbles; fluffy art; oobleck, solid or fluid? and more.
+Chemistry Canvas|Fluid fusion: epoxy resin art; cyanotype printing, the blue impressions; garden of chemical wonders.
+Molecule Makers|Build a chemical reaction model; spell it with elements, exploring the periodic table; nitro magic, the cool side of chemistry, and more.
+Coding for Kids|Learn coding on two popular platforms. In Scratch, build animations, games and interactive stories with colourful blocks. In Turtle Art, use turtle graphics to create intricate patterns, geometric shapes and designs.
+TechnoFun|Explore technology through hands-on activities and creative projects: fun with circuits, make your own RGB piano, 3D hologram, solar spin art machine, 3D art, understanding augmented and virtual reality, and many more.
+Little Learners: AI & Machine Learning|Understand the basics of Artificial Intelligence and Machine Learning through hands-on activities using data from sound, pictures, text and 3D objects. Explore types and techniques of AI, make your own AI model using Python, and try machine learning algorithms with a self-training model.
+Build a Bot – Juniors|Design, build and program your very own robot. An introduction to robotics, coding and engineering using easy-to-assemble components and coding basics; learn how robots use commands and perform tasks.
+Digital Fabrication|Learn the basics of digital fabrication with a laser cutting machine and a 3D printer. Design and create your own models, see how ideas turn into real objects, and enjoy a visit to a FabLab.
+Robotics Juniors|Make your own robotic car using Micro:bit, a pocket-sized computing device. Combines coding, electronics and robotics, and builds essential STEM skills by designing, building and programming the car.
+Android App Development for Beginners|Build a strong base in the fundamentals of Android and create your own Android application. No programming experience needed.
+Gesture Tech: AI & ML with Python|Understand the basics of AI and Machine Learning through hands-on activities with data from sound, pictures, text and 3D objects. Explore AI types and techniques, make your own AI model in Python, and implement machine learning algorithms with a self-training model.
+Robotics Seniors|Design, build and control your own robotic car. Learn robotics, electronics and programming: assemble the car, integrate sensor modules, and develop a smartphone app to control its movement wirelessly.
+Build a Bot – Seniors|Explore robotics by learning the fundamentals of coding through hands-on activities. Work with sensors, motors and microcontrollers to build and program interactive systems.
+STEM Studio 3.0|A STEM bootcamp by VASCSC with Think Kosh, Faculty of Technology, CEPT University. Hands-on emerging technologies, real-world problem solving and creative design challenges: rapid prototyping with 3D printing and laser cutting, an Arduino project, understanding AI, design thinking, STEM games, entrepreneurship insights and a field visit.
+Solar Innovators|Learn how sunlight is converted into energy through hands-on solar projects. Build simple prototypes while developing creativity, teamwork, problem solving and an understanding of sustainable solutions.
+Maths Hands-on Junior|Make your own game model to understand mathematical concepts; create an optical illusion model; make puzzles with paper and mathematical structures; make a pop-up card using symmetry; maths in the garden: understand and create patterns seen in the natural world.
+Maths Hands-on Senior|Create patterns and images using symmetry; make an interesting shape from given material; labyrinth game, a fun way to understand a complex network system; create flexible solid shapes and understand their maths; make patterns to see how maths is used in fabric production.
+Maths is Fun|Topological puzzles and how to solve them; create an optical illusion and understand its maths; tumbling blocks, a model that uses kinetic illusion; structures based on maths, civil and architectural engineering; Lissajous curves and complex harmonic motion.
+Vedic Maths – Junior|Vedic maths: a collection of techniques (sutras) to solve numericals in an easy and faster way. Improve your speed and accuracy in addition, subtraction, multiplication, LCM-HCF and percentage.
+Vedic Maths – Senior|Vedic maths techniques (sutras) for solving numericals easily and faster, covering multiplication, division, squares, square roots, cubes and cube roots, and quadratic and cubic equations.
+Aeromodelling & Rocketry – Junior|An introduction to flying objects and aerodynamics. Learn the principles and fundamentals of flight; make a water-propelled rocket, fun paper and plastic gliders and different indigenous flying objects, and test them on a launching mechanism.
+Aeromodelling Senior|Fundamentals of aerodynamics, aviation and fluid dynamics: flying, airflow and the physics of projectiles. Make gliders of various designs in paper, corrugated sheets and balsa wood, and test them on the launching mechanism and wind tunnel.
+Solid Propellant Rockets|The science of rockets and their fuels: the physics and chemistry of rocket propulsion and fuel composition. Prepare solid rocket fuels from scratch, experiment with proportions, and test performance by building and launching your own model rocket engine motors.
+Water Booster Rockets|An introduction to water booster model rockets: basics of model rocketry, aerodynamics, rocket design, launch procedures and safety. Design and build your own rockets with parachute systems, differential drag designs and different materials.
+Sound & Music|Music and sound from a scientific perspective: sound as a wave, its properties and the basics of music. Make working instruments, learn music with coding, and make music from electronic circuits using microcontrollers and sensors.
+Kinetic Sculptures|The science of moving sculptures, where geometry blends with art, science and innovation. Design and build your own moving creations and explore the maths and engineering behind them.
+Physics Ninjas|Build curiosity and scientific thinking in the fun world of physics. Explore light and colours through art, and static electricity, balance and simple electric circuits with activities like dancing paper and water electric circuit.
+Young Physicists|Explore the magic of magnets, how things move and how we see the world by making models like a scribbling robot, cube kaleidoscope and message decoder, and more.
+Physics Explorers|Understand physical phenomena such as refraction, waves and magnetism. Build and experiment with models like a Tesla coil, magnetic levitation and tensegrity structure, and more.
+Earth Physics Exploration|Learn the science of earth phenomena like northern lights, tornado, earthquake and the ocean's role in climate. Understand climate change and global warming through fun activities and your own DIY models.
+Electronics for You|Build your own gadgets and discover how electronic components create working devices. Learn to assemble electronic components using soldering.
+Book Buddies – Junior|Introduction to the library; small stories and puppets; short film; doodling and bookmarks; book review; whisper a story; book buffet.
+Book Buddies – Senior|Introduction to the library; parts of a book; how to write a book review; story writing; make your own picture book and design its cover; create a bookmark; book bingo; visit to a printing press; library treasure hunt; virtual visit to a library.
+Little STEM Little German|STEM activities along with learning the German language: alphabets, numbers, greetings and colours, with different activities and games.
+Curious Minds|Do-it-yourself jumping frog (the invisible push); money math challenge; perception puzzle: Jastrow's illusion; build a pulley to pull and lift; imprinting shadows: light in action; fun with friction; water sprinkler.
+Forensic Files|Discover how science helps solve mysteries. Each day, tackle a new case using real forensic techniques, experiments and critical thinking to find and analyse clues. Covers fingerprinting, DNA profiling, graphology, forensic search patterns, spatter analysis and more.
+Science Kids Zone|Turn 'wow' into 'why' this summer. DIY activities that build curiosity, critical thinking and problem solving on food and nutrition, sound, magnets, human anatomy, light, numbers, optical illusions, shapes and patterns, games, puzzles, science challenges, competitions and more.
+STEAM Creators|See how creativity and scientific thinking work together through hands-on STEAM. Explore surface tension, states of matter, viscosity, and light and shadow through Oshibana art, candle making, puppetry mechanics and digitally fabricated felt crafts.
+The STEM Sketchbook|Turn the traditional sketchbook into an active, portable lab for technical experiments and visual invention. Blend abstract STEM concepts into artwork, capture details like an artist, and ask 'how does this work?' like a scientist.
+AniMata Builder|Explore animation history by building your own moving toys, from early optical illusions to mechanical automata. Blend art with simple engineering to bring your drawings to life.
+NOT Drones: Build. Code. Fly|Fundamentals of drones and aerodynamics; drone components and electronics; working of motors, sensors and flight controllers; basics of wireless communication and GPS; flying a drone safely. Hands-on drone assembly, calibration, flight simulation and a real-world drone race.
+STEM Summer School|Water Cycle Whirl; The Rising Ocean Experiment; Visible Vibrations (seeing sound in action); Human Circuit Challenge; The Conductivity Test; Vibrating Robotic Bug; Magnetic Motion Art; The Science of Fresco; The Salt Effect; Digits on the Move game; Journey into Fractions; Polymer Play: the magic of slime; Grow Your Own Crystals; The Supercool Science Show.
+STEM Summer Camp|DNA Lab; Polarity Pendulum; Magnetic Symmetry; Science Fiction Writing and Doodling; Terrarium in a Jar (the water cycle); design your Straw Paper Glider; Magic with Orbeez; DIY 3D Printed Magnets; Rube Goldberg Machines; Tensegrity Wonders; Science Court; Circuit Explorers; Solar Astronomy; Footprints and Handprints: Climate Quest; Sound Gun; Science Pictionary puzzle; Nature Trail; The Supercool Science Show.`.split('\n').forEach(l=>{const i=l.indexOf('|');X[l.slice(0,i)]=l.slice(i+1)});
+M.forEach(m=>{if(X[m.n])m.d=X[m.n]});
 const MN=['','','','','Apr','May','Jun'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const wd=b=>(b.r[0]===b.r[1]?'':'Starts ')+WD[new Date(2026,Math.floor(b.r[0]/100)-1,b.r[0]%100).getDay()];
 const dd=r=>(r%100)+' '+MN[Math.floor(r/100)];
