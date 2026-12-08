@@ -54,7 +54,16 @@ h2{font:600 22px Fraunces,Georgia,serif;margin:26px 0 10px;color:var(--main)}
 .it{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .warnbox{background:#fdecea;color:#8a1c14;border:1px solid #f4b8b3;border-radius:10px;padding:10px 12px;margin-bottom:12px}.warnbox div{margin-top:6px}
 .okbox{background:#e7f6ec;color:#14532d;border:1px solid #b7e2c4;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.tot{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0 14px}.tot div{display:flex;justify-content:space-between;padding:3px 0}.tot .fin{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:800;font-size:18px;color:var(--main)}
 footer{background:#14194a;color:#c9cdf0;font-size:15px;padding:44px 20px 28px;margin-top:30px}
+.ph,.pf{display:none}.pact{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}.pact[hidden]{display:none}
+@media print{:root:root:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#333;--line:#999;--main:#1a2f7a;color-scheme:light}
+body>*:not(#sel){display:none!important}
+#sel{position:static!important;background:none!important;display:block!important}
+.pn{width:100%;height:auto;overflow:visible;padding:0}
+.pact,#pclear,#pclose,[data-r],.note,.okbox{display:none!important}.ph,.pf{display:block;margin:0 0 10px}.pf{margin-top:14px}
+.it{break-inside:avoid;border:1px solid #999}.warnbox{border:1px solid #999;background:#fff;color:#000}}
+.stu{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:14px}.stu label{display:block;font-size:13px;min-width:0;margin:8px 0 3px}.stu input,.stu select{width:100%}
 </style></head><body>
 <nav><b>VASCSC</b><div><a href="#finder">Courses</a><a href="#register">Register</a></div></nav>
 <section class="hero"><small>STEM · Learning is fun</small><h1>Summer Programme 2026</h1><p class="hd">21 Apr – 6 Jun 2026</p><h2>VASCSC, Ahmedabad</h2>
@@ -70,7 +79,7 @@ footer{background:#14194a;color:#c9cdf0;font-size:15px;padding:44px 20px 28px;ma
 <main><div class="w"><p id="count" aria-live="polite"></p><div id="out"></div></div></main>
 <footer id="register"><div class="w"><div class="fcols"><div><h4>Address</h4>Vikram A Sarabhai Community Science Centre<br>Opp. Gujarat University, Navrangpura,<br>Ahmedabad-380009, Gujarat, India<br>+91 79 26302914, 26302085<br>Helpline 94284 05407<br>info@vascsc.org</div><div><h4>Register</h4>Only at the Centre. Tue–Sat 10–12:30 and 2:30–5, Sun 10–12:30. Closed Mon and public holidays. Bring photo ID and a passport photo.</div><div><h4>Quick Links</h4><a href="#finder">Find a course</a><a href="https://www.vascsc.org">vascsc.org</a></div><div><h4>Reach Us</h4><a class="mapb" href="https://www.google.com/maps/search/?api=1&query=Vikram+A+Sarabhai+Community+Science+Centre+Ahmedabad">Open in Google Maps</a></div></div><details class='info'><summary>About VASCSC and important information</summary><p>Vikram A Sarabhai Community Science Centre (VASCSC) is a pioneering institution in science education, founded by Dr. Vikram Sarabhai in 1966. It has well-equipped laboratories in Biology, Chemistry, Physics, Mathematics, Electronics, Computers, Astronomy, Model Rocketry and Emerging Technologies, as well as a Workshop, Library and Science Playground, and is open to everyone interested in exploring STEM.</p><ol><li>Admission is on a first come, first served basis.</li><li>Level is the standard the student will go to after the school summer vacation. Apply as per the level of each module.</li><li>Participant's photo ID and a passport-size photograph are required at admission.</li><li>Programme activities and schedule may change without prior notice.</li><li>Pay by cash, card, UPI or cheque in favour of 'Vikram A Sarabhai Community Science Centre'. Admission is confirmed after the cheque clears.</li><li>Fees once paid are non-transferable and non-refundable.</li><li>Refund policy: in exceptional cases of cancellation, 10% of the fee (minimum ₹100) is deducted. No refund for cancellations within 5 days before the batch start date.</li><li>GST is extra, as applicable.</li><li>A batch cannot be changed after admission. Check the receipt at admission.</li><li>Carry your receipt to the programme.</li><li>Certificates are awarded for regular attendance.</li><li>Limited partial scholarships are available for those who cannot afford the fee.</li><li>Sessions are activity and lecture-demonstration based.</li><li>For any immediate concern, contact the Administration department.</li><li>Off-campus programmes (VIKSAT, NFD Circle, Bodakdev): wear shoes and a cap, bring your own water and lunch. Vehicles are not allowed inside the campus; parents drop children at the main gate.</li></ol></details>Fees are in ₹ per batch, GST extra. Admission is first come, first served, only at VASCSC, Navrangpura (Tue–Sat 10–12:30 &amp; 2:30–5, Sun 10–12:30, closed Mon). Helpline 94284 05407. Schedules can change; confirm at the Centre. Level = the standard the child moves to after summer vacation.<div class="copy">Copyright © 2026 VASCSC. All rights reserved.</div></div></footer>
 <button id='selbtn' type='button'>My selection (0)</button>
-<div id='sel' hidden role='dialog' aria-modal='true' aria-label='My selection'><div class='pn'><div class='top' style='align-items:center;margin-bottom:12px'><h2 style='margin:0'>My selection</h2><button class='chip' id='pclose' type='button'>Close</button></div><div id='pbody'></div><button class='chip' id='pclear' type='button'>Clear all</button><p class='note'>This is a planning aid, not a booking. Clashes are checked on dates and main session times (Astronights are not counted). Register at VASCSC to confirm seats.</p></div></div>
+<div id='sel' hidden role='dialog' aria-modal='true' aria-label='My selection'><div class='pn'><div class='top' style='align-items:center;margin-bottom:12px'><h2 style='margin:0'>My selection</h2><button class='chip' id='pclose' type='button'>Close</button></div><div class='stu' id='stu'><h3 style='margin:0 0 6px;font-size:16px'>Student details</h3><label for='sn'>Student name</label><input id='sn' autocomplete='off'><label for='ss'>Standard</label><select id='ss'></select><label for='sc'>School</label><input id='sc' autocomplete='off'><label for='sp'>Parent mobile number</label><input id='sp' type='tel' inputmode='numeric' maxlength='10' placeholder='10-digit number'></div><div class='ph'><b>VASCSC Summer Programme 2026</b> · My selection · <span id='pdate'></span></div><div id='pbody'></div><div class='pact' id='pact'><button class='chip' id='ppdf' type='button'>PDF</button><button class='chip' id='pjpg' type='button'>JPG</button><span id='pmsg' style='flex:1 1 100%;font-size:13px;color:var(--mute)'></span></div><button class='chip' id='pclear' type='button'>Clear all</button><p class='note'>This is a planning aid, not a booking. GST is an estimate; the receipt issued at VASCSC is final. Clashes are checked on dates and main session times (Astronights are not counted). Register at VASCSC to confirm seats.</p><p class='pf'>Register in person at VASCSC, Opp. Gujarat University, Navrangpura, Ahmedabad-380009. Helpline 94284 05407.</p></div></div>
 <script>
 // Subject|Name|lo-hi|default time|fee|seats|description|batches code=dates[@time]|note
 const D=`Astronomy|Digital Space Pioneers|3-4|0930-1100|1350|15|Solar system sizes and distances through hands-on models|AS-A1=21–25 Apr;AS-A2=28 Apr–2 May;AS-A3=5–9 May;AS-A4=12–16 May;AS-A5=19–23 May;AS-A6=26–30 May|
@@ -194,6 +203,8 @@ NOT Drones: Build. Code. Fly|Fundamentals of drones and aerodynamics; drone comp
 STEM Summer School|Water Cycle Whirl; The Rising Ocean Experiment; Visible Vibrations (seeing sound in action); Human Circuit Challenge; The Conductivity Test; Vibrating Robotic Bug; Magnetic Motion Art; The Science of Fresco; The Salt Effect; Digits on the Move game; Journey into Fractions; Polymer Play: the magic of slime; Grow Your Own Crystals; The Supercool Science Show.
 STEM Summer Camp|DNA Lab; Polarity Pendulum; Magnetic Symmetry; Science Fiction Writing and Doodling; Terrarium in a Jar (the water cycle); design your Straw Paper Glider; Magic with Orbeez; DIY 3D Printed Magnets; Rube Goldberg Machines; Tensegrity Wonders; Science Court; Circuit Explorers; Solar Astronomy; Footprints and Handprints: Climate Quest; Sound Gun; Science Pictionary puzzle; Nature Trail; The Supercool Science Show.`.split('\n').forEach(l=>{const i=l.indexOf('|');X[l.slice(0,i)]=l.slice(i+1)});
 M.forEach(m=>{if(X[m.n])m.d=X[m.n]});
+const GST=18; // GST percentage added in My selection. Change here if the rate differs.
+const R=n=>n.toLocaleString('en-IN',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const MN=['','','','','Apr','May','Jun'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const wd=b=>(b.r[0]===b.r[1]?'':'Starts ')+WD[new Date(2026,Math.floor(b.r[0]/100)-1,b.r[0]%100).getDay()];
 const dd=r=>(r%100)+' '+MN[Math.floor(r/100)];
@@ -203,9 +214,9 @@ function upd(){const l=[...sel].map(c=>B[c]),cs=[];for(let i=0;i<l.length;i++)fo
 const bt=$('selbtn');bt.textContent='My selection ('+l.length+')'+(cs.length?' ⚠ '+cs.length+(cs.length>1?' clashes':' clash'):'');bt.className=cs.length?'warn':'';
 let h='';if(!l.length)h="<p class='empty'>Nothing selected yet. Tap a batch on any course to add it.</p>";else{
 h+=cs.length?"<div class='warnbox'><b>Time clash</b>"+cs.map(([a,b])=>`<div>${a.m.n} (${a.c}) and ${b.m.n} (${b.c}) overlap: ${a.dt}, ${time(a.t)} and ${b.dt}, ${time(b.t)}.</div>`).join('')+'</div>':"<div class='okbox'>No clashes between your selected batches.</div>";
-h+=l.map(b=>`<div class='it'><div><b>${b.m.n}</b><br><small>${b.c} · ${b.dt} · ${time(b.t)}<br>₹${b.m.fee.toLocaleString('en-IN')} + GST</small></div><button class='chip' type='button' data-r='${b.c}'>Remove</button></div>`).join('');
-h+=`<p><b>Total: ₹${l.reduce((a,b)=>a+b.m.fee,0).toLocaleString('en-IN')} + GST</b></p>`}
-$('pbody').innerHTML=h;$('pclear').hidden=!l.length}
+h+=l.map(b=>`<div class='it'><div><b>${b.m.n}</b><br><small>${b.c} · ${b.dt} · ${time(b.t)}<br>₹${R(b.m.fee)} + GST = <b>₹${R(Math.round(b.m.fee*(100+GST))/100)}</b></small></div><button class='chip' type='button' data-r='${b.c}'>Remove</button></div>`).join('');
+h+=(()=>{const s=l.reduce((a,b)=>a+b.m.fee,0),g=Math.round(s*GST)/100,f=n=>'₹'+R(n);return `<div class='tot'><div><span>Fees</span><span>${f(s)}</span></div><div><span>GST (${GST}%)</span><span>${f(g)}</span></div><div class='fin'><span>Final amount</span><span>${f(s+g)}</span></div></div>`})()}
+$('pbody').innerHTML=h;$('pclear').hidden=!l.length;$('pact').hidden=!l.length;$('stu').hidden=!l.length}
 const subjects=[...new Set(M.map(m=>m.s))];
 const tods=[["Morning","before 12"],["Afternoon","12 – 4 pm"],["Evening","4 pm onwards"]];
 const st={s:new Set(),t:new Set()};
@@ -242,5 +253,29 @@ $('out').onclick=e=>{const t=e.target.closest('.bt');if(!t)return;const c=t.data
 $('selbtn').onclick=()=>{$('sel').hidden=false;$('pclose').focus()};
 $('sel').onclick=e=>{const t=e.target,r=t.dataset.r;if(t.id==='sel'||t.id==='pclose')$('sel').hidden=true;if(r){sel.delete(r);save();render();upd()}if(t.id==='pclear'){sel.clear();save();render();upd()}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sel').hidden=true});
+function lib(src){return new Promise((ok,no)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=no;document.head.append(t)})}
+async function sheet(){
+if(!window.html2canvas)await lib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+const l=[...sel].map(c=>B[c]),s=l.reduce((a,b)=>a+b.m.fee,0),g=Math.round(s*GST)/100,d=document.createElement('div'),v=id=>$(id).value.trim()||'\u2014',esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+stu=`<div style="border:1px solid #999;border-radius:6px;padding:10px 12px;margin-bottom:14px"><b style="font-size:16px">Student details</b><br>Name: ${esc(v('sn'))}<br>Standard: ${esc(v('ss'))}<br>School: ${esc(v('sc'))}<br>Parent mobile: ${esc(v('sp'))}</div>`;
+d.style.cssText='position:fixed;left:-10000px;top:0;width:794px;padding:40px;background:#fff;color:#111;font:14px/1.5 Arial,sans-serif;box-sizing:border-box';
+d.innerHTML=`<h1 style="margin:0 0 4px;font-size:24px;color:#1a2f7a">VASCSC Summer Programme 2026</h1><div style="margin-bottom:16px;color:#444">My selection \u00b7 ${new Date().toLocaleDateString('en-IN')}</div>`
++stu
++l.map(b=>`<div style="border:1px solid #999;border-radius:6px;padding:10px 12px;margin-bottom:8px"><b style="font-size:16px">${b.m.n}</b><br>${b.c} \u00b7 ${b.dt} \u00b7 ${time(b.t)}<br>\u20b9${R(b.m.fee)} + GST = <b>\u20b9${R(Math.round(b.m.fee*(100+GST))/100)}</b></div>`).join('')
++`<div style="margin-top:14px;font-size:15px">Fees: \u20b9${R(s)}<br>GST (${GST}%): \u20b9${R(g)}<br><b style="font-size:18px;color:#1a2f7a">Final amount: \u20b9${R(s+g)}</b></div><div style="margin-top:20px;font-size:12px;color:#444">GST is an estimate; the receipt issued at VASCSC is final. Register in person at VASCSC, Opp. Gujarat University, Navrangpura, Ahmedabad-380009. Helpline 94284 05407.</div>`;
+document.body.append(d);
+try{return await html2canvas(d,{scale:2,backgroundColor:'#fff'})}finally{d.remove()}}
+function dl(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove()}
+async function saveFile(kind){const m=$('pmsg');m.textContent='Preparing your file\u2026';
+try{const c=await sheet();
+if(kind==='jpg'){c.toBlob(b=>{dl(URL.createObjectURL(b),'VASCSC-summer-2026-selection.jpg');m.textContent=''},'image/jpeg',.92)}
+else{if(!window.jspdf)await lib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+const pdf=new window.jspdf.jsPDF({unit:'pt',format:'a4'}),W=pdf.internal.pageSize.getWidth(),H=pdf.internal.pageSize.getHeight(),h=c.height*W/c.width,img=c.toDataURL('image/jpeg',.92);
+for(let y=0;y<h;y+=H){if(y)pdf.addPage();pdf.addImage(img,'JPEG',0,-y,W,h)}
+pdf.save('VASCSC-summer-2026-selection.pdf');m.textContent=''}}
+catch(e){m.textContent='Could not create the file. Check your internet connection and try again.'}}
+$('ss').innerHTML="<option value=''>Select</option>"+Array.from({length:12},(_,i)=>`<option>Standard ${i+1}</option>`).join('');
+$('sp').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'')};
+$('pjpg').onclick=()=>saveFile('jpg');$('ppdf').onclick=()=>saveFile('pdf');
 upd();render();
 </script></body></html>
